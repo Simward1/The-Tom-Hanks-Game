@@ -64,7 +64,7 @@ A build script runs **once a month** and writes `public/data/actors.json`. The g
   - **A-list:** 15 or more well-known films **and** 10 or more leading roles
   - **Pool:** 10 or more well-known films
   - Anyone below that isn't offered, although players can still nominate them (§2.1)
-- Target: **~400 actors in the pool, ~150 of them A-list.** Adjust the thresholds if the numbers land far from this. Each build saves `reports/actors-report.csv` (every actor with their tier and counts) as a download on the GitHub Actions run, for checking who made the cut. With 4 actors per game and the 25-game history, players should rarely see the same face twice in a row.
+- Result in December 2026: **590 actors in the pool, 239 of them A-list.** The thresholds were tuned by name: the weakest A-listers are stars like Jack Nicholson and Renée Zellweger, and busy supporting actors like Steve Buscemi are in the rest of the pool. Aim to stay roughly in this range. Adjust the thresholds if the numbers land far from this. Each build saves `reports/actors-report.csv` (every actor with their tier and counts) as a download on the GitHub Actions run, for checking who made the cut. With 4 actors per game and the 25-game history, players should rarely see the same face twice in a row.
 - A small `exclude-actors.json` lets you remove anyone by hand.
 
 ## 5. Matching answers (the typo leeway)
