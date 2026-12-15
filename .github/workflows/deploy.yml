@@ -1,0 +1,82 @@
+name: Test and deploy
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  schedule:
+    - cron: '17 4 1 * *' # 1st of each month: refresh the actor pool
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    env:
+      HAS_KEY: ${{ secrets.TMDB_API_KEY != '' }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm test
+
+      - name: Month for the actor pool cache
+        id: month
+        run: echo "value=$(date -u +%Y-%m)" >> "$GITHUB_OUTPUT"
+
+      - name: Restore this month's actor pool
+        if: env.HAS_KEY == 'true'
+        id: pool
+        uses: actions/cache@v4
+        with:
+          path: |
+            public/data/actors.json
+            reports/actors-report.csv
+          key: actors-${{ steps.month.outputs.value }}-${{ hashFiles('data/*.json', 'scripts/build-actors.ts', 'src/engine/eligibility.ts') }}
+
+      - name: Build the actor pool from TMDB
+        if: env.HAS_KEY == 'true' && steps.pool.outputs.cache-hit != 'true'
+        run: npm run build:actors
+        env:
+          TMDB_API_KEY: ${{ secrets.TMDB_API_KEY }}
+
+      - name: Save the actor list for checking
+        if: env.HAS_KEY == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: actor-pool-report
+          path: reports/actors-report.csv
+          if-no-files-found: ignore
+
+      - name: Build the site
+        run: npm run build
+        env:
+          # Without a key the site builds in demo mode.
+          VITE_TMDB_API_KEY: ${{ secrets.TMDB_API_KEY }}
+
+      - uses: actions/upload-pages-artifact@v3
+        if: github.event_name != 'pull_request'
+        with:
+          path: dist
+
+  deploy:
+    if: github.event_name != 'pull_request'
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
