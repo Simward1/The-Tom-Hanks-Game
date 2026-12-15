@@ -89,6 +89,17 @@ async function main() {
   }
   actors.sort((a, b) => a.name.localeCompare(b.name));
 
+  // Show who sits at the edges of each tier, for tuning the thresholds.
+  const rows = report.slice(1);
+  const aRows = rows.filter((r) => r.includes(',A,'));
+  const bRows = rows.filter((r) => r.includes(',B,'));
+  const show = (label: string, list: string[]) => console.log(`\n${label}\n  ${list.join('\n  ')}`);
+  show('Top of the A-list:', aRows.slice(0, 15));
+  show('Bottom of the A-list:', aRows.slice(-25));
+  show('Top of the rest of the pool:', bRows.slice(0, 25));
+  show('Bottom of the pool:', bRows.slice(-25));
+  console.log('');
+
   const aCount = actors.filter((a) => a.tier === 'A').length;
   console.log(`Pool: ${actors.length} actors, ${aCount} A-list`);
   if (aCount < 2 || actors.length < 4) throw new Error('Pool too small to play');
