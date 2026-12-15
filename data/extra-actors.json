@@ -1,0 +1,21 @@
+{
+  "_note": "Names always considered for the pool, on top of TMDB's popular people (which favours actors with recent work). They still have to meet the pool thresholds.",
+  "actors": [
+    "Tom Hanks", "Meryl Streep", "Harrison Ford", "Julia Roberts", "Denzel Washington",
+    "Sandra Bullock", "Robert De Niro", "Al Pacino", "Jack Nicholson", "Dustin Hoffman",
+    "Clint Eastwood", "Michael Caine", "Sean Connery", "Gene Hackman", "Robert Redford",
+    "Paul Newman", "Diane Keaton", "Goldie Hawn", "Meg Ryan", "Jodie Foster",
+    "Susan Sarandon", "Sigourney Weaver", "Michelle Pfeiffer", "Whoopi Goldberg", "Robin Williams",
+    "Jim Carrey", "Eddie Murphy", "Bill Murray", "Steve Martin", "Kevin Costner",
+    "Mel Gibson", "Kevin Bacon", "Jeff Bridges", "John Goodman", "Danny DeVito",
+    "Arnold Schwarzenegger", "Sylvester Stallone", "Bruce Willis", "Nicolas Cage", "John Travolta",
+    "Hugh Grant", "Colin Firth", "Emma Thompson", "Judi Dench", "Maggie Smith",
+    "Anthony Hopkins", "Ian McKellen", "Helena Bonham Carter", "Kate Winslet", "Nicole Kidman",
+    "Cate Blanchett", "Julianne Moore", "Morgan Freeman", "Samuel L. Jackson", "Jamie Lee Curtis",
+    "Richard Gere", "Michael Douglas", "Glenn Close", "Sally Field", "Sissy Spacek",
+    "Bette Midler", "Jessica Lange", "Kathy Bates", "Dennis Quaid", "Kurt Russell",
+    "Ben Kingsley", "Liam Neeson", "Gary Oldman", "Willem Dafoe", "Christopher Walken",
+    "Billy Crystal", "Woody Harrelson", "Owen Wilson", "Ben Stiller", "Adam Sandler",
+    "Cameron Diaz", "Drew Barrymore", "Reese Witherspoon", "Halle Berry", "Angela Bassett"
+  ]
+}
