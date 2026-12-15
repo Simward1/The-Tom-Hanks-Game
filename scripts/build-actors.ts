@@ -8,8 +8,8 @@ import { mapLimit } from '../src/data/tmdb';
 
 const API = 'https://api.themoviedb.org/3';
 const POPULAR_PAGES = 100; // 20 people per page → top ~2,000
-const A_LIST = { wellKnown: 20, leads: 5 };
-const POOL = { wellKnown: 6 };
+const A_LIST = { wellKnown: 15, leads: 10 };
+const POOL = { wellKnown: 10 };
 const LEAD_ORDER = 2; // billing positions 0–2 = top 3
 
 const key = process.env.TMDB_API_KEY;
@@ -73,7 +73,9 @@ async function main() {
   const today = todayIso();
   const rated = await mapLimit([...candidates.values()], 10, async (p) => {
     const { cast } = await get<{ cast: CastCredit[] }>(`/person/${p.id}/movie_credits`, { language: 'en-US' });
-    const wellKnown = eligibleCredits(cast, today).filter((c) => (c.vote_count ?? 0) >= WELL_KNOWN_VOTES);
+    const wellKnown = eligibleCredits(cast, today).filter(
+      (c) => (c.vote_count ?? 0) >= WELL_KNOWN_VOTES && c.original_language === 'en',
+    );
     const leads = wellKnown.filter((c) => (c.order ?? 99) <= LEAD_ORDER).length;
     return { p, wellKnown: wellKnown.length, leads };
   });

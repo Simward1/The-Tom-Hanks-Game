@@ -58,11 +58,11 @@ A build script runs **once a month** and writes `public/data/actors.json`. The g
 
 - **Candidates:** the top ~2,000 people from TMDB's *popular people* list whose main department is Acting, plus anyone in a small hand-picked `extra-actors.json` file. Men and women are included alike.
 - For each candidate, count:
-  - **well-known films**: eligible films (§3) with **1,000 or more TMDB votes**
+  - **well-known films**: English-language eligible films (§3) with **1,000 or more TMDB votes**
   - **leading roles**: well-known films where they are among the **first 3 names billed**
 - Tiers:
-  - **A-list:** 20 or more well-known films **and** 5 or more leading roles
-  - **Pool:** 6 or more well-known films
+  - **A-list:** 15 or more well-known films **and** 10 or more leading roles
+  - **Pool:** 10 or more well-known films
   - Anyone below that isn't offered, although players can still nominate them (§2.1)
 - Target: **~400 actors in the pool, ~150 of them A-list.** Adjust the thresholds if the numbers land far from this. Each build saves `reports/actors-report.csv` (every actor with their tier and counts) as a download on the GitHub Actions run, for checking who made the cut. With 4 actors per game and the 25-game history, players should rarely see the same face twice in a row.
 - A small `exclude-actors.json` lets you remove anyone by hand.

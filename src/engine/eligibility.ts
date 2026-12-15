@@ -9,6 +9,7 @@ export interface CastCredit {
   id: number;
   title: string;
   original_title?: string;
+  original_language?: string;
   release_date?: string;
   character?: string;
   genre_ids?: number[];
