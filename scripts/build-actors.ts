@@ -8,7 +8,7 @@ import { mapLimit } from '../src/data/tmdb';
 
 const API = 'https://api.themoviedb.org/3';
 const POPULAR_PAGES = 100; // 20 people per page → top ~2,000
-const A_LIST = { wellKnown: 15, leads: 3 };
+const A_LIST = { wellKnown: 20, leads: 5 };
 const POOL = { wellKnown: 6 };
 const LEAD_ORDER = 2; // billing positions 0–2 = top 3
 
@@ -79,10 +79,13 @@ async function main() {
   });
 
   const actors: Actor[] = [];
+  const report: string[] = ['name,tmdb_id,tier,well_known_films,leading_roles'];
+  rated.sort((a, b) => b.wellKnown - a.wellKnown || b.leads - a.leads);
   for (const { p, wellKnown, leads } of rated) {
     if (wellKnown < POOL.wellKnown) continue;
     const tier = wellKnown >= A_LIST.wellKnown && leads >= A_LIST.leads ? 'A' : 'B';
     actors.push({ id: p.id, name: p.name, profilePath: p.profile_path, tier });
+    report.push([csv(p.name), p.id, tier, wellKnown, leads].join(','));
   }
   actors.sort((a, b) => a.name.localeCompare(b.name));
 
@@ -93,7 +96,14 @@ async function main() {
   mkdirSync('public/data', { recursive: true });
   writeFileSync('public/data/actors.json', JSON.stringify({ generatedAt: new Date().toISOString(), actors }));
   console.log('Wrote public/data/actors.json');
+
+  // A readable list for checking who made the cut (not published with the site).
+  mkdirSync('reports', { recursive: true });
+  writeFileSync('reports/actors-report.csv', report.join('\n') + '\n');
+  console.log('Wrote reports/actors-report.csv');
 }
+
+const csv = (s: string) => (/[",]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s);
 
 main().catch((e) => {
   console.error(e);

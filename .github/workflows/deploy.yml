@@ -40,7 +40,9 @@ jobs:
         id: pool
         uses: actions/cache@v4
         with:
-          path: public/data/actors.json
+          path: |
+            public/data/actors.json
+            reports/actors-report.csv
           key: actors-${{ steps.month.outputs.value }}-${{ hashFiles('data/*.json', 'scripts/build-actors.ts', 'src/engine/eligibility.ts') }}
 
       - name: Build the actor pool from TMDB
@@ -48,6 +50,14 @@ jobs:
         run: npm run build:actors
         env:
           TMDB_API_KEY: ${{ secrets.TMDB_API_KEY }}
+
+      - name: Save the actor list for checking
+        if: env.HAS_KEY == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: actor-pool-report
+          path: reports/actors-report.csv
+          if-no-files-found: ignore
 
       - name: Build the site
         run: npm run build

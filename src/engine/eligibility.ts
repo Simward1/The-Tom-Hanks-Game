@@ -2,7 +2,7 @@
 
 export const TV_MOVIE_GENRE = 10770;
 export const MIN_RUNTIME = 40;
-export const WELL_KNOWN_VOTES = 200;
+export const WELL_KNOWN_VOTES = 1000;
 
 /** The fields we use from a TMDB /person/{id}/movie_credits cast entry. */
 export interface CastCredit {

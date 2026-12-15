@@ -4,3 +4,4 @@ dist/
 .env.local
 data/actors.json
 public/data/actors.json
+reports/
